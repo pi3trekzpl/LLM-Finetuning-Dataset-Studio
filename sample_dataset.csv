@@ -1,0 +1,56 @@
+instruction,input,output
+"Napisz funkcję w Pythonie, która sprawdza czy liczba jest liczbą pierwszą.",,"Oto funkcja w Pythonie, która sprawdza czy liczba jest pierwsza:
+
+```python
+def is_prime(n):
+    if n <= 1:
+        return False
+    for i in range(2, int(n**0.5) + 1):
+        if n % i == 0:
+            return False
+    return True
+```
+Działa ona w czasie O(sqrt(n))."
+"Jakie są główne cechy języka Python?",,"Główne cechy Pythona to:
+1. Prosta i czytelna składnia.
+2. Język interpretowany (nie wymaga kompilacji).
+3. Dynamiczne typowanie.
+4. Wieloparadygmatowość (wspiera programowanie obiektowe, strukturalne i funkcyjne).
+5. Ogromna biblioteka standardowa i społeczność."
+"Napisz krótki wiersz o sztucznej inteligencji.",,"W sieciach neuronowych myśli się rodzą,
+Przez bity danych w milczeniu brodzą.
+Choć serca z ciała u nas nie bije,
+W algorytmach dusza maszyny żyje."
+"Jak obliczyć silnię w Pythonie rekurencyjnie?",,"Rekurencyjne obliczanie silni w Pythonie:
+
+```python
+def factorial(n):
+    if n == 0 or n == 1:
+        return 1
+    return n * factorial(n - 1)
+```"
+"Co oznacza skrót GPU?",,"Skrót GPU oznacza Graphics Processing Unit (Procesor Graficzny). Jest to wyspecjalizowany układ obliczeniowy zoptymalizowany pod kątem masowo równoległego przetwarzania danych, szczególnie przydatny w grafice komputerowej i trenowaniu modeli uczenia maszynowego."
+"Co to jest fine-tuning?",,"Fine-tuning (dostrajanie) to proces brania już wytrenowanego modelu (tzw. modelu bazowego, pre-trained) i dotrenowywania go na mniejszym, specyficznym zbiorze danych w celu wyspecjalizowania go w konkretnej dziedzinie lub stylu odpowiedzi."
+"Jaka jest różnica między LoRA a pełnym fine-tuningiem?",,"Główna różnica polega na tym, że w pełnym fine-tuningu aktualizowane są wszystkie parametry modelu, co wymaga ogromnych zasobów RAM/VRAM. W LoRA (Low-Rank Adaptation) zamraża się oryginalne wagi modelu i trenuje się tylko małą liczbę dodatkowych wag (tzw. adapterów), co zmniejsza zapotrzebowanie na pamięć nawet o 90%."
+"Co robi biblioteka PEFT?",,"PEFT (Parameter-Efficient Fine-Tuning) to biblioteka od Hugging Face ułatwiająca dostrajanie modeli przy użyciu metod o wysokiej wydajności pamięciowej, takich jak LoRA, Prefix Tuning, czy P-Tuning."
+"Jak załadować model w 4 bitach w Transformers?",,"Do ładowania modelu w 4 bitach używa się klasy `BitsAndBytesConfig`:
+
+```python
+from transformers import AutoModelForCausalLM, BitsAndBytesConfig
+import torch
+
+bnb_config = BitsAndBytesConfig(
+    load_in_4bit=True,
+    bnb_4bit_quant_type=""nf4"",
+    bnb_4bit_compute_dtype=torch.float16
+)
+model = AutoModelForCausalLM.from_pretrained(""repo/name"", quantization_config=bnb_config)
+```"
+"Napisz prosty serwer HTTP w Pythonie.",,"Możesz to zrobić za pomocą wbudowanego modułu `http.server` w jednej linijce terminala:
+`python -m http.server 8000`
+Lub pisząc skrypt:
+```python
+from http.server import SimpleHTTPRequestHandler, HTTPServer
+server = HTTPServer(('localhost', 8000), SimpleHTTPRequestHandler)
+server.serve_forever()
+```"
